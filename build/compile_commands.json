@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/mikhail/ForStudy/9sem/pp_eta_withModif/build",
+  "command": "/usr/bin/g++  -I/home/mikhail/ForStudy/9sem/pp_eta_withModif/include -I/home/mikhail/Packages/root_install/include -I/home/mikhail/Packages/pythia8316/include -I/home/mikhail/Packages/LHAPDF-6.5.5/build/include -Wall -Wpedantic -pipe -O2 -g -g -std=gnu++17 -o CMakeFiles/EtaGen.dir/src/EtaGen.cpp.o -c /home/mikhail/ForStudy/9sem/pp_eta_withModif/src/EtaGen.cpp",
+  "file": "/home/mikhail/ForStudy/9sem/pp_eta_withModif/src/EtaGen.cpp",
+  "output": "CMakeFiles/EtaGen.dir/src/EtaGen.cpp.o"
+}
+]

@@ -1,0 +1,3 @@
+/home/mikhail/ForStudy/9sem/pp_eta_withModif/build/CMakeFiles/EtaGen.dir
+/home/mikhail/ForStudy/9sem/pp_eta_withModif/build/CMakeFiles/edit_cache.dir
+/home/mikhail/ForStudy/9sem/pp_eta_withModif/build/CMakeFiles/rebuild_cache.dir

@@ -2,7 +2,9 @@
 
 #include "Pythia8/Pythia.h"
 #include <Pythia8/SigmaQCD.h>
+
 #include <LHAPDF/LHAPDF.h>
+
 #include "TH1D.h"
 #include <TCanvas.h>
 #include <TProfile.h>
@@ -44,7 +46,7 @@ int main(int argc, char *argv[])
     pythia.readString("Random:setSeed = on");
     pythia.readString("Next:numberCount = 1000000");
 
-    LHAPDF::setPaths("/home/mikhail/ForStudy/9 sem/pp_eta_withModif");
+    LHAPDF::setPaths("./PDF");
 
     pythia.readString("PDF:pSet = LHAPDF6:"+name_pdf_set_1);
     pythia.readString("PDF:pSetB = LHAPDF6:"+name_pdf_set_2);
