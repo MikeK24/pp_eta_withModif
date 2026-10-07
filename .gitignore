@@ -1,0 +1,9 @@
+# CMake
+build/
+cmake-build-*/
+
+# Copmiled files
+*.o
+*.so
+*.a
+bin/
