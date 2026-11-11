@@ -57,7 +57,7 @@ int main(int argc, char *argv[])
 
 
     string output_dir = ""; 
-    string name_file = output_dir + "file_" + name_pdf_set_1 + "_" + name_pdf_set_2 + "_" + to_string(e_cm) + "_" + to_string(generation_number) + ".root";    
+    string name_file = output_dir + "Test_" + name_pdf_set_1 + "_" + name_pdf_set_2 + "_" + to_string(e_cm) + "_" + to_string(generation_number) + ".root";    
     unique_ptr<TNtuple> ntuple_eta(new TNtuple("ntuple_eta","ntuple","E:px:py:pz:pT:y:total_cross"));
 
     TFile* output_file = new TFile(name_file.c_str(),"RECREATE");

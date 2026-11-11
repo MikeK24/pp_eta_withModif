@@ -34,18 +34,19 @@ struct Particle
 
 vector<Particle> Get_Data(TNtuple* ntuple)
 {
-    Float_t e, px, py, pz, pT;
+    Float_t e, px, py, pz, pT, y, sigma_tot;
     vector<Particle> data_vec;
     ntuple->SetBranchAddress("pT",&pT);
     ntuple->SetBranchAddress("E",&e);
     ntuple->SetBranchAddress("px",&px);
     ntuple->SetBranchAddress("py",&py);
     ntuple->SetBranchAddress("pz",&pz);
-
+    ntuple->SetBranchAddress("y",&y);
+    ntuple->SetBranchAddress("total_cross",&sigma_tot);
     for (int i = 0; i < ntuple->GetEntries(); i++)
     {
         ntuple->GetEntry(i);
-        data_vec.push_back({e, px, py, pz, pT}); 
+        data_vec.push_back({e, px, py, pz, pT, y, sigma_tot}); 
     }
 
     return data_vec;
@@ -73,6 +74,7 @@ TH1D* create_hist(vector<Particle> vec, string name)
     }
 
     sigma_tot /= n;
+    cout << vec[1].sigma_tot << endl;
     hist->Scale(sigma_tot / vec.size() /(2 * delta_y)/ hist->GetBinWidth(1));
     hist->Scale(1.0 / 2 / 3.14159);
     hist->Scale(1.0 / 2.0);
@@ -325,15 +327,15 @@ TH1D* add_hist(string name_particle, int e_cm)
     if((e_cm == 510) && (name_particle == "PIp")) isExp = true;
     if((e_cm == 510) && (name_particle == "PI0")) isExp = true;
 
-    TFile* file_pppp = TFile::Open(("/media/sf_Linux/Linux/file_pdf_plus_plus_pdf_plus_plus_" + to_string(e_cm) + "_1" + ".root").c_str());
-    TFile* file_pppm = TFile::Open(("/media/sf_Linux/Linux/file_pdf_plus_plus_pdf_plus_minus_"+ to_string(e_cm) + "_1" + ".root").c_str());
-    TFile* file_pmpp = TFile::Open(("/media/sf_Linux/Linux/file_pdf_plus_minus_pdf_plus_plus_"+ to_string(e_cm) + "_1" + ".root").c_str());
-    TFile* file_pmpm = TFile::Open(("/media/sf_Linux/Linux/file_pdf_plus_minus_pdf_plus_minus_"+ to_string(e_cm) + "_1" + ".root").c_str());
+    TFile* file_pppp = TFile::Open(("./../Data/file_pdf_plus_plus_pdf_plus_plus_" + to_string(e_cm) + "_1" + ".root").c_str());
+    TFile* file_pppm = TFile::Open(("./../Data/file_pdf_plus_plus_pdf_plus_minus_"+ to_string(e_cm) + "_1" + ".root").c_str());
+    TFile* file_pmpp = TFile::Open(("./../Data/file_pdf_plus_minus_pdf_plus_plus_"+ to_string(e_cm) + "_1" + ".root").c_str());
+    TFile* file_pmpm = TFile::Open(("./../Data/file_pdf_plus_minus_pdf_plus_minus_"+ to_string(e_cm) + "_1" + ".root").c_str());
 
-    TFile* file_ppmp = TFile::Open(("/media/sf_Linux/Linux/file_pdf_plus_plus_pdf_minus_plus_"+ to_string(e_cm) + "_1" + ".root").c_str());
-    TFile* file_ppmm = TFile::Open(("/media/sf_Linux/Linux/file_pdf_plus_plus_pdf_minus_minus_"+ to_string(e_cm) + "_1" + ".root").c_str());
-    TFile* file_pmmp = TFile::Open(("/media/sf_Linux/Linux/file_pdf_plus_minus_pdf_minus_plus_"+ to_string(e_cm) + "_1" + ".root").c_str());
-    TFile* file_pmmm = TFile::Open(("/media/sf_Linux/Linux/file_pdf_plus_minus_pdf_minus_minus_"+ to_string(e_cm) + "_1" + ".root").c_str());
+    TFile* file_ppmp = TFile::Open(("./../Data/file_pdf_plus_plus_pdf_minus_plus_"+ to_string(e_cm) + "_1" + ".root").c_str());
+    TFile* file_ppmm = TFile::Open(("./../Data/file_pdf_plus_plus_pdf_minus_minus_"+ to_string(e_cm) + "_1" + ".root").c_str());
+    TFile* file_pmmp = TFile::Open(("./../Data/file_pdf_plus_minus_pdf_minus_plus_"+ to_string(e_cm) + "_1" + ".root").c_str());
+    TFile* file_pmmm = TFile::Open(("./../Data/file_pdf_plus_minus_pdf_minus_minus_"+ to_string(e_cm) + "_1" + ".root").c_str());
 
 
     if (!file_pppp || !file_pppm || !file_pmpp || !file_pmpm ||
@@ -409,24 +411,26 @@ TH1D* add_hist(string name_particle, int e_cm)
     spectrum_particle_unpol->Scale(0.25);
     spectrum_particle_unpol->SetLineColor(kBlue);
     spectrum_particle_unpol->SetLineWidth(4);
+    spectrum_particle_unpol->SaveAs("../unpol.root");
 
     TH1D* spectrum_particle_pol = (TH1D*)spectrum_particle_pp->Clone("spetctrum_particle_pol");
     spectrum_particle_pol->Add(spectrum_particle_pm,-1);
     spectrum_particle_pol->Scale(0.25);
     spectrum_particle_pol->SetLineColor(kBlue);
     spectrum_particle_pol->SetLineWidth(4);
+    spectrum_particle_pol->SaveAs("../pol.root");
 
     TH1D* DLSA_particle = (TH1D*)spectrum_particle_pol->Clone("spetctrum_particle_pol");
     DLSA_particle->Divide(spectrum_particle_unpol);
     DLSA_particle->SetLineColor(kBlue);
     DLSA_particle->SetLineWidth(4);
     DLSA_particle->Smooth();
+    DLSA_particle->SaveAs("../DLSA.root");
 
     return DLSA_particle;
-
-
 }
-void data_analys() {
+
+int main() {
    
     gStyle->SetLabelSize(0.07, "X");
     gStyle->SetLabelSize(0.07, "Y");
@@ -469,14 +473,18 @@ void data_analys() {
         {"KAm", 27, false,  -0.1, 0.1, 0, 5, "e"},
         {"KAp", 27, false,  -0.1, 0.1, 0, 5, "f"}
     };
+
+    vector<Sample> samples4 = {
+        {"eta", 200, false, -0.1, 0.05, 0, 10, "a"}
+    };
     
     vector<TH1D*> hists1;
-    for (auto& s : samples3) {
+    for (auto& s : samples4) {
         TH1D* h = add_hist(s.particle, s.e_cm);
         if (h) hists1.push_back(h);
     }
 
-    if (hists1.empty()) return;
+    if (hists1.empty()) return 1;
 
     int ncols = 2;
     int nrows = (hists1.size() + ncols - 1) / ncols;
@@ -487,14 +495,14 @@ void data_analys() {
     for (size_t i = 0; i < hists1.size(); ++i) {
         canvas->cd(i+1); 
         
-        Sample& s = samples3[i];
+        Sample& s = samples4[i];
         Draw_spectrum(hists1[i], s.isExp, s.e_cm, s.particle, "ALL", s.y_min, s.y_max, s.x_min, s.x_max, s.lable);
     }
 
-    canvas->SaveAs(("all_DLSA_" + to_string(samples3[1].e_cm) + ".png").c_str());
-    canvas->SaveAs(("all_DLSA_" + to_string(samples3[1].e_cm) + ".pdf").c_str());
+    canvas->SaveAs(("../all_DLSA_" + to_string(samples4[0].e_cm) + ".png").c_str());
+    canvas->SaveAs(("../all_DLSA_" + to_string(samples4[0].e_cm) + ".pdf").c_str());
 
     //for (auto h : hists1) delete h;
     //delete canvas;
-
+    return 0;
 }

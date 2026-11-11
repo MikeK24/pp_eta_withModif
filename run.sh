@@ -35,7 +35,7 @@
 
     #NNPDF31_nlo_as_0118
 
-    ./bin/EtaGen -1 10000000 10 "NNPDF31_nlo_as_0118" "NNPDF31_nlo_as_0118" 1
-    ./bin/EtaGen -1 10000000 15 "NNPDF31_nlo_as_0118" "NNPDF31_nlo_as_0118" 1
-    ./bin/EtaGen -1 10000000 25 "NNPDF31_nlo_as_0118" "NNPDF31_nlo_as_0118" 1
+    #./bin/EtaGen -1 10000000 10 "NNPDF31_nlo_as_0118" "NNPDF31_nlo_as_0118" 1
+    #./bin/EtaGen -1 10000000 15 "NNPDF31_nlo_as_0118" "NNPDF31_nlo_as_0118" 1
+    ./bin/EtaGen -1 10000000 100 "NNPDF31_nlo_as_0118" "NNPDF31_nlo_as_0118" 1
     wait
