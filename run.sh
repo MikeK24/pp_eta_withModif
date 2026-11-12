@@ -23,19 +23,48 @@
     #                1E8
 
 
-    #./bin/EtaGen 0 10000000 200 "pdf_plus_plus" "pdf_plus_plus" 1
-    #./bin/EtaGen 1 10000000 200 "pdf_plus_plus" "pdf_plus_minus" 1
-    #./bin/EtaGen 2 10000000 200 "pdf_plus_minus" "pdf_plus_plus" 1
-    #./bin/EtaGen 3 10000000 200 "pdf_plus_minus" "pdf_plus_minus" 1
-
-    #./bin/EtaGen 0 10000000 200 "pdf_plus_plus" "pdf_minus_plus" 1
-    #./bin/EtaGen 1 10000000 200 "pdf_plus_plus" "pdf_minus_minus" 1
-    #./bin/EtaGen 2 10000000 200 "pdf_plus_minus" "pdf_minus_plus" 1
-    #./bin/EtaGen 3 10000000 200 "pdf_plus_minus" "pdf_minus_minus" 1
-
-    #NNPDF31_nlo_as_0118
-
-    #./bin/EtaGen -1 10000000 10 "NNPDF31_nlo_as_0118" "NNPDF31_nlo_as_0118" 1
-    #./bin/EtaGen -1 10000000 15 "NNPDF31_nlo_as_0118" "NNPDF31_nlo_as_0118" 1
-    ./bin/EtaGen -1 10000000 100 "NNPDF31_nlo_as_0118" "NNPDF31_nlo_as_0118" 1
+    ./bin/EtaGen 0 10000000 250 "pdf_plus_plus" "pdf_plus_plus" 1&
+    ./bin/EtaGen 1 10000000 250 "pdf_plus_plus" "pdf_plus_minus" 1&
+    ./bin/EtaGen 2 10000000 250 "pdf_plus_minus" "pdf_plus_plus" 1&
+    ./bin/EtaGen 3 10000000 250 "pdf_plus_minus" "pdf_plus_minus" 1&
     wait
+    ./bin/EtaGen 0 10000000 250 "pdf_plus_plus" "pdf_minus_plus" 1&
+    ./bin/EtaGen 1 10000000 250 "pdf_plus_plus" "pdf_minus_minus" 1&
+    ./bin/EtaGen 2 10000000 250 "pdf_plus_minus" "pdf_minus_plus" 1&
+    ./bin/EtaGen 3 10000000 250 "pdf_plus_minus" "pdf_minus_minus" 1&
+
+    wait
+
+    ./bin/EtaGen 0 10000000 150 "pdf_plus_plus" "pdf_plus_plus" 1&
+    ./bin/EtaGen 1 10000000 150 "pdf_plus_plus" "pdf_plus_minus" 1&
+    ./bin/EtaGen 2 10000000 150 "pdf_plus_minus" "pdf_plus_plus" 1&
+    ./bin/EtaGen 3 10000000 150 "pdf_plus_minus" "pdf_plus_minus" 1&
+    wait
+    ./bin/EtaGen 0 10000000 150 "pdf_plus_plus" "pdf_minus_plus" 1&
+    ./bin/EtaGen 1 10000000 150 "pdf_plus_plus" "pdf_minus_minus" 1&
+    ./bin/EtaGen 2 10000000 150 "pdf_plus_minus" "pdf_minus_plus" 1&
+    ./bin/EtaGen 3 10000000 150 "pdf_plus_minus" "pdf_minus_minus" 1&
+
+    wait
+
+    ./bin/EtaGen 0 10000000 100 "pdf_plus_plus" "pdf_plus_plus" 1&
+    ./bin/EtaGen 1 10000000 100 "pdf_plus_plus" "pdf_plus_minus" 1&
+    ./bin/EtaGen 2 10000000 100 "pdf_plus_minus" "pdf_plus_plus" 1&
+    ./bin/EtaGen 3 10000000 100 "pdf_plus_minus" "pdf_plus_minus" 1&
+    wait
+    ./bin/EtaGen 0 10000000 100 "pdf_plus_plus" "pdf_minus_plus" 1&
+    ./bin/EtaGen 1 10000000 100 "pdf_plus_plus" "pdf_minus_minus" 1&
+    ./bin/EtaGen 2 10000000 100 "pdf_plus_minus" "pdf_minus_plus" 1&
+    ./bin/EtaGen 3 10000000 100 "pdf_plus_minus" "pdf_minus_minus" 1&
+
+    wait
+
+    ./bin/EtaGen 0 10000000 300 "pdf_plus_plus" "pdf_plus_plus" 1&
+    ./bin/EtaGen 1 10000000 300 "pdf_plus_plus" "pdf_plus_minus" 1&
+    ./bin/EtaGen 2 10000000 300 "pdf_plus_minus" "pdf_plus_plus" 1&
+    ./bin/EtaGen 3 10000000 300 "pdf_plus_minus" "pdf_plus_minus" 1&
+    wait
+    ./bin/EtaGen 0 10000000 300 "pdf_plus_plus" "pdf_minus_plus" 1&
+    ./bin/EtaGen 1 10000000 300 "pdf_plus_plus" "pdf_minus_minus" 1&
+    ./bin/EtaGen 2 10000000 300 "pdf_plus_minus" "pdf_minus_plus" 1&
+    ./bin/EtaGen 3 10000000 300 "pdf_plus_minus" "pdf_minus_minus" 1&

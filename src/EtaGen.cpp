@@ -46,7 +46,7 @@ int main(int argc, char *argv[])
     pythia.readString("Random:setSeed = on");
     pythia.readString("Next:numberCount = 1000000");
 
-    //LHAPDF::setPaths("./PDF");
+    LHAPDF::setPaths("./PDF");
 
     pythia.readString("PDF:pSet = LHAPDF6:"+name_pdf_set_1);
     pythia.readString("PDF:pSetB = LHAPDF6:"+name_pdf_set_2);
