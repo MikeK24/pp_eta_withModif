@@ -52,8 +52,9 @@ set(CMAKE_EXE_LINKER_FLAGS "${ROOT_LIB_FLAGS} ${PYTHIA_LIB_FLAGS} ${LHAPDF_LIB_F
 
 include_directories(${CMAKE_SOURCE_DIR}/include ${ROOT_INCLUDE_DIRS} ${PYTHIA_INCLUDE_DIRS} ${LHAPDF_INCLUDE_DIRS} ${FASTJET_INCLUDE_DIRS} ${HEPMC3_INCLUDE_DIRS})
 
-add_executable(EtaGen ${CMAKE_SOURCE_DIR}/src/EtaGen.cpp)
+#add_executable(EtaGen ${CMAKE_SOURCE_DIR}/src/EtaGen.cpp)
 add_executable(DataAnalyas ${CMAKE_SOURCE_DIR}/src/DataAnalyas.cpp)
+#add_executable(create_pdfs ${CMAKE_SOURCE_DIR}/src/create_pdfs.cc)
 
 if (CMAKE_VERSION LESS 4.0)
    string(STRIP ${CMAKE_SHARED_LINKER_FLAGS} CMAKE_EXE_LINKER_FLAGS)

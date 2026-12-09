@@ -18,12 +18,7 @@
 
 using namespace std;
 
-/*
-delta_y is ?
-*/
-
-
-const double delta_y = 0.1;
+const double delta_y = 5;
 
 struct Particle
 {
@@ -336,17 +331,16 @@ TH1D* add_hist(string name_particle, int e_cm)
     if((e_cm == 510) && (name_particle == "PI0")) isExp = true;
 
     
-    TFile* file_pppp = TFile::Open(("./../Data/file_pdf_plus_plus_pdf_plus_plus_" + to_string(e_cm) + "_1" + ".root").c_str());
-    TFile* file_pppm = TFile::Open(("./../Data/file_pdf_plus_plus_pdf_plus_minus_"+ to_string(e_cm) + "_1" + ".root").c_str());
-    TFile* file_pmpp = TFile::Open(("./../Data/file_pdf_plus_minus_pdf_plus_plus_"+ to_string(e_cm) + "_1" + ".root").c_str());
-    TFile* file_pmpm = TFile::Open(("./../Data/file_pdf_plus_minus_pdf_plus_minus_"+ to_string(e_cm) + "_1" + ".root").c_str());
+    TFile* file_pppp = TFile::Open(("./../Data/Data_100_300/pdf_plus_plus_pdf_plus_plus_" + to_string(e_cm) + "_1" + ".root").c_str());
+    TFile* file_pppm = TFile::Open(("./../Data/Data_100_300/pdf_plus_plus_pdf_plus_minus_"+ to_string(e_cm) + "_1" + ".root").c_str());
+    TFile* file_pmpp = TFile::Open(("./../Data/Data_100_300/pdf_plus_minus_pdf_plus_plus_"+ to_string(e_cm) + "_1" + ".root").c_str());
+    TFile* file_pmpm = TFile::Open(("./../Data/Data_100_300/pdf_plus_minus_pdf_plus_minus_"+ to_string(e_cm) + "_1" + ".root").c_str());
 
-    TFile* file_ppmp = TFile::Open(("./../Data/file_pdf_plus_plus_pdf_minus_plus_"+ to_string(e_cm) + "_1" + ".root").c_str());
-    TFile* file_ppmm = TFile::Open(("./../Data/file_pdf_plus_plus_pdf_minus_minus_"+ to_string(e_cm) + "_1" + ".root").c_str());
-    //TFile* file_pmmp = TFile::Open(("./../Data/file_pdf_plus_minus_pdf_minus_plus_"+ to_string(e_cm) + "_1" + ".root").c_str());
-    TFile* file_pmmp = file_pppp;
-    TFile* file_pmmm = TFile::Open(("./../Data/file_pdf_plus_minus_pdf_minus_minus_"+ to_string(e_cm) + "_1" + ".root").c_str());
-
+    TFile* file_ppmp = TFile::Open(("./../Data/Data_100_300/pdf_plus_plus_pdf_minus_plus_"+ to_string(e_cm) + "_1" + ".root").c_str());
+    TFile* file_ppmm = TFile::Open(("./../Data/Data_100_300/pdf_plus_plus_pdf_minus_minus_"+ to_string(e_cm) + "_1" + ".root").c_str());
+    TFile* file_pmmp = TFile::Open(("./../Data/Data_100_300/pdf_plus_minus_pdf_minus_plus_"+ to_string(e_cm) + "_1" + ".root").c_str());
+    TFile* file_pmmm = TFile::Open(("./../Data/Data_100_300/pdf_plus_minus_pdf_minus_minus_"+ to_string(e_cm) + "_1" + ".root").c_str());
+    
     /*
     sigma_tot:
     1: 12.4395,
@@ -531,7 +525,7 @@ int main() {
         Draw_spectrum(hists1[i], s.isExp, s.e_cm, s.particle, "ALL", s.y_min, s.y_max, s.x_min, s.x_max, s.lable);
     }
 
-    canvas->SaveAs(("../Test_all_DLSA_" + to_string(samples4[0].e_cm) + ".png").c_str());
+    canvas->SaveAs(("../all_DLSA_" + to_string(samples4[0].e_cm) + ".png").c_str());
     //canvas->SaveAs(("../Test_all_DLSA_" + to_string(samples4[0].e_cm) + ".pdf").c_str());
 
     //for (auto h : hists1) delete h;

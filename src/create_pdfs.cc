@@ -35,9 +35,9 @@ int main()
    pdf_minus_minus << setw(17);
    pdf_minus_plus << setw(17);
 
-   pdf_pol = LHAPDF::mkPDF("NNPDFpol20_nlo_as_01180");
+   pdf_pol = LHAPDF::mkPDF("NNPDFpol11_100");
 
-   pdf_unpol = LHAPDF::mkPDF("NNPDF31_nlo_as_0118");
+   pdf_unpol = LHAPDF::mkPDF("NNPDF31_nnlo_as_0118");
 
    pdf_plus_plus << "PdfType: central" <<endl; 
    pdf_plus_plus << "Format: lhagrid1" <<endl;

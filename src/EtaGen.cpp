@@ -14,6 +14,7 @@
 using namespace std;
 using namespace Pythia8;
 
+
 int main(int argc, char *argv[])
 {
     int type_helisity = atoi(argv[1]);
@@ -56,14 +57,16 @@ int main(int argc, char *argv[])
     pythia.init();
 
 
-    string output_dir = ""; 
-    string name_file = output_dir + "Test_" + name_pdf_set_1 + "_" + name_pdf_set_2 + "_" + to_string(e_cm) + "_" + to_string(generation_number) + ".root";    
-    unique_ptr<TNtuple> ntuple_eta(new TNtuple("ntuple_eta","ntuple","E:px:py:pz:pT:y:total_cross"));
+    string output_dir = "Data/Data_100_300/"; 
+    string name_file = output_dir + name_pdf_set_1 + "_" + name_pdf_set_2 + "_" + to_string(e_cm) + "_" + to_string(generation_number) + ".root";    
+    unique_ptr<TNtuple> ntuple_eta(new TNtuple("ntuple_eta","ntuple","E:px:py:pz:pT:y:total_cross:q1:q2:q3:q4:pz1:pz2:pz3:pz4"));
 
     TFile* output_file = new TFile(name_file.c_str(),"RECREATE");
 
-    Particle particle, daughter1, daughter2, a, b;
+    Particle particle, daughter1, daughter2, q1, q2, q3, q4;
     double total_cross;
+
+    cout << "New PDF" << endl;
 
     int n = 0;
     for (int i = 0; i < N_events; ++i)
@@ -72,8 +75,12 @@ int main(int argc, char *argv[])
 
         total_cross = pythia.info.sigmaGen();
         
-        a = pythia.event[3];
-        b = pythia.event[4];
+        Particle q[4];
+        q[0] = pythia.event[3];
+        q[1] = pythia.event[4];
+        q[2] = pythia.event[5];
+        q[3] = pythia.event[6];
+
 
         for (int j = 0; j < pythia.event.size(); ++j)
         {
@@ -85,12 +92,13 @@ int main(int argc, char *argv[])
             
             if(particle.id() ==  221)
             {
-                ntuple_eta->Fill(particle.e(), particle.px(), particle.py(), particle.pz() ,particle.pT(),particle.y(), total_cross);
+                ntuple_eta->Fill(particle.e(), particle.px(), particle.py(), particle.pz() ,particle.pT(),particle.y(), total_cross,
+                 q[0].id(), q[1].id(), q[2].id(), q[3].id(), q[0].pz(), q[1].pz(), q[2].pz(), q[3].pz());
                 n++;
             }
 
         }
-        if (n == 100000) break;
+        if (n >= 1000000) break;
     }
 
     output_file->cd();
